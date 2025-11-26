@@ -56,7 +56,7 @@ def get_last_changelog():
 def get_git_logs(last_commit=None):
     if last_commit:
         # Check if commit exists
-        if not run_command(f"git cat-file -e {last_commit}^{{commit}}"):
+        if run_command(f'git cat-file -e "{last_commit}^{{commit}}"') is None:
             log_warn(f"Previous commit {last_commit} not found in history. Fetching last 50 commits.")
             cmd = 'git log -n 50 --pretty=format:"- %h %s (by %an)" --no-merges'
         else:
